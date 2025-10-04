@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Worship Ministry - Making a Generational Impact for Christ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #EC4899;
+            --accent-color: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px;
+            transition: 0.3s;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23667eea" width="1200" height="800"/><text x="600" y="400" font-size="120" fill="white" text-anchor="middle" opacity="0.1">WORSHIP</text></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6B7280;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #4B5563;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: #6B7280;
+            margin-top: 0.5rem;
+        }
+
+        .content-with-images {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .content-with-images.reverse {
+            grid-template-columns: 1fr 2fr;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .image-grid.double {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .vision-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .vision-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .vision-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        #visioner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .visioner-content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .visioner-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .visioner-text h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .visioner-text p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-date {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-content h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .media-type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            z-index: 2;
+        }
+
+        #sponsorship {
+            background: var(--light);
+        }
+
+        .sponsor-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .sponsor-benefits {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sponsor-benefits h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .sponsor-benefits ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .sponsor-benefits li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .sponsor-benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #D1D5DB;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9CA3AF;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-tab {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-tab.active {
+            background: var(--gradient);
+            border-color: white;
+        }
+
+        .gallery-section {
+            display: none;
+        }
+
+        .gallery-section.active {
+            display: block;
+        }
+
+        .full-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .full-gallery .gallery-item {
+            height: 300px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .visioner-content,
+            .sponsor-content,
+            .events-grid,
+            .content-with-images,
+            .content-with-images.reverse {
+                grid-template-columns: 1fr;
+            }
+
+            .vision-cards,
+            .stats,
+            .gallery-preview,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .full-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .image-grid.double {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">IMPACT <span>Worship</span></div>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#vision">Vision</a></li>
+                <li><a href="#visioner">Visioner</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#sponsorship">Partnership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Making a Generational Impact for Christ</h1>
+            <p>A fire-branded generation of youths encountering Christ through Word, Worship, and Prayer</p>
+            <a href="#contact" class="cta-button">Join the Movement</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Impact Worship Ministry</h2>
+            <p class="section-subtitle">More than a ministry—a family of believers making an impact</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Story</h3>
+                    <p>Founded on July 9, 2023, through the leading and inspiration of the Holy Spirit, Impact Worship Ministry began as a fellowship of seven passionate young believers. Today, we've grown into a vibrant community of 22 in-house members and 106 affiliate members spanning across Sierra Leone and internationally.</p>
+                    <p>We are not just a group or choir—we are a family of believers who have encountered Christ and are burdened with sharing that encounter with the youth of our generation.</p>
+                    <p><strong>Core Scripture:</strong> John 2:6 - "The one who says he abides in Him ought himself to walk in the same manner as He walked."</p>
+                </div>
+                <img src="one.jpeg" alt="Ministry Team Photo" style="height: 400px; width: 100%; object-fit: cover; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+            </div>
+
+            <div class="content-with-images">
+                <div class="about-text">
+                    <h3>Our Journey of Faith</h3>
+                    <p>From our humble beginnings with seven members to becoming a family of over 128 believers worldwide, Impact Worship Ministry has been a testament to God's faithfulness. Our journey has been marked by divine encounters, powerful worship experiences, and countless testimonies of transformed lives.</p>
+                    <p>We've organized major events including Touch of Heaven and Liberation Worship Encounter, each drawing hundreds of youth seeking genuine encounters with God. Through schools, colleges, and community outreach, we continue to spread the message of Christ's love to the next generation.</p>
+                </div>
+                <div class="image-grid">
+                    <img src="tow.png" alt="Founding Members Photo" style="height: 200px;">
+                    <img src="three.jpeg" alt="Ministry Growth Timeline" style="height: 200px;">
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">128+</div>
+                    <div class="stat-label">Members Worldwide</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Lives Impacted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Major Events</div>
+                </div>
+            </div>
+
+            <div class="content-with-images reverse" style="margin-top: 3rem;">
+                <div class="image-grid double">
+                    <img src="four.png" alt="Prayer Meeting" style="height: 200px;">
+                    <img src="five.png" alt="Worship Practice" style="height: 200px;">
+                    <img src="six.png" alt="Community Outreach" style="height: 200px;">
+                    <img src="seven.png" alt="Youth Fellowship" style="height: 200px;">
+                </div>
+                <div class="about-text">
+                    <h3>Walking in Purpose</h3>
+                    <p>If your heart belongs to God, you will seek to make an impact. This principle guides everything we do at Impact Worship Ministry. We're not just about making impressions—we're about making lasting impacts that transform lives and communities.</p>
+                    <p>Through our three core pillars of Word, Worship, and Prayer, we equip young believers to walk in the same manner as Christ walked, becoming agents of change in their schools, workplaces, and communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" style="background: var(--light);">
+        <div class="container">
+            <h2 class="section-title">Our Vision & Mission</h2>
+            <p class="section-subtitle">Building on three foundational pillars</p>
+            
+            <div class="vision-cards">
+                <div class="vision-card">
+                    <div class="vision-icon">📖</div>
+                    <h3>Word</h3>
+                    <p>Commitment to biblical truth and teaching, grounding everything we do in Scripture</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🙌</div>
+                    <h3>Worship</h3>
+                    <p>Creating authentic atmospheres of praise and adoration where God's presence dwells</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🙏</div>
+                    <h3>Prayer</h3>
+                    <p>Maintaining fervent intercession and intimate communication with God</p>
+                </div>
+            </div>
+
+            <div class="about-content" style="margin-top: 3rem;">
+                <img src="eight.png" alt="Worship Moment Photo" style="height: 400px; width: 100%; object-fit: cover; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                <div class="about-text">
+                    <h3>Our Vision</h3>
+                    <p>To raise a fire-branded generation of youths who have encountered Christ and are of one spirit with Him.</p>
+                    
+                    <h3 style="margin-top: 2rem;">Our Mission</h3>
+                    <p>To spread the knowledge and love of Christ to the youths of our generation and make a generational impact for Christ through schools, colleges, tertiary institutions, and the general youth population.</p>
+                    
+                    <h3 style="margin-top: 2rem;">Our Motto</h3>
+                    <p><strong>"Making a Generational Impact for Christ"</strong></p>
+                </div>
+            </div>
+
+            <div class="content-with-images" style="margin-top: 3rem;">
+                <div class="about-text">
+                    <h3>Target Communities</h3>
+                    <p>We strategically focus our efforts on reaching the next generation where they are:</p>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">🎓 Schools and colleges across Freetown</li>
+                        <li style="padding: 0.5rem 0;">🏫 Tertiary institutions and universities</li>
+                        <li style="padding: 0.5rem 0;">⛪ Local churches and worship communities</li>
+                        <li style="padding: 0.5rem 0;">👥 Youth groups and fellowship gatherings</li>
+                        <li style="padding: 0.5rem 0;">🌍 Communities throughout Sierra Leone</li>
+                    </ul>
+                </div>
+                <img src="nine.png" alt="School Outreach Photo" style="height: 350px; width: 100%; object-fit: cover; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+            </div>
+        </div>
+    </section>
+
+    <section id="visioner">
+        <div class="container">
+            <h2 class="section-title">Meet the Visioner</h2>
+            <p class="section-subtitle">The heart behind Impact Worship Ministry</p>
+            
+            <div class="visioner-content">
+                <div>
+                    <img src="ten.jpg" alt="Minister Desmond Decker Portrait" style="height: 500px; width: 100%; object-fit: cover; border-radius: 15px; border: 3px solid rgba(255, 255, 255, 0.3); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                </div>
+                <div class="visioner-text">
+                    <h3>Minister Desmond Decker</h3>
+                    <h4>Visioner & Lead Worshipper</h4>
+                    
+                    <p>Minister Desmond Decker is a multi-talented servant of God who uniquely blends technology, creativity, and ministry. As a software engineer and graphic designer by profession, he brings innovation and excellence to every aspect of worship ministry.</p>
+                    
+                    <p>But beyond his technical skills, Minister Desmond is an unashamed lover of Christ with a deep passion for the Kingdom of God. As a Christian gospel singer and songwriter, he uses his gift to lead others into authentic encounters with the living God.</p>
+                    
+                    <p>Having recognized the hand of God upon his life as a child, Minister Desmond grew with a burning desire for evangelism and a heart to bring young people closer to God. This divine calling birthed Impact Worship Ministry—a movement dedicated to raising a generation that doesn't just know about God, but truly encounters Him.</p>
+                    
+                    <p>Through his leadership, Impact has become more than a ministry; it has become a family where young believers are equipped, empowered, and sent forth to make a generational impact for Christ.</p>
+                    
+                    <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <img src="12.png" alt="Min. Desmond Leading Worship" style="height: 180px; width: 100%; object-fit: cover; border-radius: 10px;">
+                        <img src="13.jpeg" alt="Ministry Activities" style="height: 180px; width: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="events">
+        <div class="container">
+            <h2 class="section-title">Our Events & Ministry</h2>
+            <p class="section-subtitle">Transforming lives through powerful worship encounters</p>
+            
+            <div class="events-grid">
+                <div class="event-card">
+                    <img src="14.jpeg" alt="Touch of Heaven Event Photo">
+                    <div class="event-content">
+                        <div class="event-date">May 2024</div>
+                        <h3>Touch of Heaven</h3>
+                        <p>The Atmosphere Worship Experience - Our inaugural event bringing salvation, impartation, and manifestation to attendees through immersive worship.</p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <img src="15.png" alt="Liberation Worship Encounter Photo">
+                    <div class="event-content">
+                        <div class="event-date">November 2024</div>
+                        <h3>Liberation Worship Encounter</h3>
+                        <p>A powerful night of worship focusing on spiritual liberation and youth engagement. Over 500 attendees experienced God's presence.</p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <img src="16.png" alt="The Revival Album Recording">
+                    <div class="event-content">
+                        <div class="event-date">December 6, 2025</div>
+                        <h3>The Revival - Album Recording</h3>
+                        <p>Re-awakening Prayer Altars based on Acts 16:25-26. Professional live recording featuring Min. Desmond Decker & Impact Worship Team.</p>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <img src="NYWC.png" alt="NYWC Coming Soon">
+                    <div class="event-content">
+                        <div class="event-date">Coming Soon</div>
+                        <h3>National Youth Worship Conference</h3>
+                        <p>A place of healing and encounter - bringing together youth from across Sierra Leone for a transformative worship experience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-with-images" style="margin-top: 3rem;">
+                <div class="about-text">
+                    <h3>Our Music Ministry</h3>
+                    <p>Impact Worship Ministry creates original compositions that blend contemporary worship with biblical truth. Our songs are crafted to lead believers into genuine encounters with God's presence.</p>
+                    <p><strong>Original Songs Include:</strong></p>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">🎵 <strong>Adonai</strong> - Declaring God's sovereignty</li>
+                        <li style="padding: 0.5rem 0;">🎵 <strong>Grateful</strong> - Testimony of faithfulness</li>
+                        <li style="padding: 0.5rem 0;">🎵 <strong>Only You</strong> - God's uniqueness</li>
+                        <li style="padding: 0.5rem 0;">🎵 <strong>So Tay Go</strong> - Lifelong commitment</li>
+                        <li style="padding: 0.5rem 0;">🎵 <strong>Arise</strong> - Prophetic intercession</li>
+                        <li style="padding: 0.5rem 0;">🎵 <strong>Na You</strong> - Worship declaration</li>
+                        <li style="padding: 0.5rem 0;">🎵 <strong>I Need You</strong> - Dependence on God</li>
+                    </ul>
+                </div>
+                <div class="image-grid">
+                    <img src="18.png" alt="Worship Team in Action" style="height: 200px;">
+                    <img src="20.png" alt="Recording Session" style="height: 200px;">
+                </div>
+            </div>
+
+            <div class="content-with-images reverse" style="margin-top: 3rem;">
+                <img src="22.png" alt="Event Highlights Collage" style="height: 400px; width: 100%; object-fit: cover; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                <div class="about-text">
+                    <h3>Event Highlights</h3>
+                    <p>Each event we host is carefully planned to create an atmosphere where God's presence is tangible. From Touch of Heaven to Liberation Worship Encounter, we've witnessed countless testimonies of healing, deliverance, and transformation.</p>
+                    <p>Our events feature powerful worship sessions, prophetic ministry, and opportunities for young people to encounter Christ in a fresh way. We believe that when worship is authentic and Spirit-led, lives are changed forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" style="background: var(--dark); color: white;">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Photo & Video Gallery</h2>
+            <p class="section-subtitle" style="color: #D1D5DB;">Moments that capture God's presence</p>
+            
+            <div class="gallery-preview">
+                <div class="gallery-item">
+                    <img src="21.png" alt="Event Photo 1">
+                    <div class="media-type-badge">PHOTO</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="23.mp4" alt="Worship Video 1">
+                    <div class="media-type-badge">VIDEO</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="25.png" alt="Event Photo 2">
+                    <div class="media-type-badge">PHOTO</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="26.png" alt="Event Photo 3">
+                    <div class="media-type-badge">PHOTO</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="31.mp4" alt="Testimonies Video">
+                    <div class="media-type-badge">VIDEO</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="27.png" alt="Team Photo 1">
+                    <div class="media-type-badge">PHOTO</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="29.MOV" alt="Worship Photo 1">
+                    <div class="media-type-badge">PHOTO</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="30.mp4" alt="Event Highlights Video">
+                    <div class="media-type-badge">VIDEO</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="cta-button" onclick="openGalleryModal()">View Full Gallery</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sponsorship">
+        <div class="container">
+            <h2 class="section-title">Partnership & Sponsorship</h2>
+            <p class="section-subtitle">Join us in making a generational impact for Christ</p>
+            
+            <div class="sponsor-content">
+                <div>
+                    <img src="33.png" alt="Partnership Image" style="height: 300px; width: 100%; object-fit: cover; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); margin-bottom: 2rem;">
+                    <div class="sponsor-benefits">
+                        <h3>Why Partner With Us?</h3>
+                        <p>Impact Worship Ministry offers unique opportunities to align your brand with positive community development and spiritual growth among Sierra Leone's youth.</p>
+                        
+                        <h3 style="margin-top: 2rem;">Partnership Benefits</h3>
+                        <ul>
+                            <li>Prominent brand visibility on all promotional materials</li>
+                            <li>Recognition during live events and recordings</li>
+                            <li>Social media exposure across our platforms</li>
+                            <li>Branded booth opportunities at events</li>
+                            <li>Community goodwill and CSR recognition</li>
+                            <li>Access to youth market and church communities</li>
+                            <li>Long-term partnership opportunities</li>
+                            <li>Media coverage and press releases</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);">Become a Partner</h3>
+                    <form id="sponsorForm">
+                        <div class="form-group">
+                            <label>Organization Name *</label>
+                            <input type="text" required placeholder="Your organization name">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Person *</label>
+                            <input type="text" required placeholder="Full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" required placeholder="contact@organization.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" required placeholder="+232 XX XXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Partnership Interest *</label>
+                            <select required>
+                                <option value="">Select an option</option>
+                                <option value="event">Event Sponsorship</option>
+                                <option value="media">Media Partnership</option>
+                                <option value="financial">Financial Support</option>
+                                <option value="equipment">Equipment/Resources</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="Tell us about your organization and partnership interests..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Submit Partnership Request</button>
+                    </form>
+                </div>
+            </div>
+
+            <!--<div style="margin-top: 3rem; text-align: center; padding: 2rem; background: white; border-radius: 15px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Current & Past Partners</h3>
+                <p style="color: #6B7280; margin-bottom: 2rem;">We're grateful for our partners who believe in our mission</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                    <img src="" alt="Partner Logo 1" style="height: 150px; width: 100%; object-fit: contain; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                    <img src="" alt="Partner Logo 2" style="height: 150px; width: 100%; object-fit: contain; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                    <img src="" alt="Partner Logo 3" style="height: 150px; width: 100%; object-fit: contain; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                    <img src="" alt="Partner Logo 4" style="height: 150px; width: 100%; object-fit: contain; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                </div>
+            </div>
+        </div>-->
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">We'd love to hear from you</p>
+            
+            <div class="sponsor-content">
+                <div>
+                    <div style="background: var(--gradient); color: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem;">Contact Information</h3>
+                        <p style="margin-bottom: 1rem;"><strong>Location:</strong><br>UPC Dwarzack, Freetown, Sierra Leone</p>
+                        <p style="margin-bottom: 1rem;"><strong>Phone:</strong><br>+232 33 087107<br>+232 34 442004<br>+232 33 623 270</p>
+                        <p style="margin-bottom: 1rem;"><strong>Email:</strong><br>info@impactworship.org</p>
+                        
+                        <div class="social-links" style="margin-top: 2rem;">
+                            <a href="#" style="background: rgba(255, 255, 255, 0.2);">FB</a>
+                            <a href="#" style="background: rgba(255, 255, 255, 0.2);">IG</a>
+                            <a href="#" style="background: rgba(255, 255, 255, 0.2);">YT</a>
+                            <a href="#" style="background: rgba(255, 255, 255, 0.2);">TW</a>
+                        </div>
+                    </div>
+
+                    <img src="33.png" alt="Contact Us Image" style="height: 300px; width: 100%; object-fit: cover; border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" required placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+232 XX XXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject *</label>
+                            <select required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="membership">Membership Information</option>
+                                <option value="events">Event Information</option>
+                                <option value="invitation">Ministry Invitation</option>
+                                <option value="prayer">Prayer Request</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea required placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Impact Worship Ministry</h3>
+                <p>Making a generational impact for Christ through Word, Worship, and Prayer.</p>
+                <p style="margin-top: 1rem;"><em>"If your heart belongs to God, you will seek to make an impact."</em></p>
+                <div class="social-links">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">YT</a>
+                    <a href="#">TW</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#about">About Us</a>
+                <a href="#vision">Vision & Mission</a>
+                <a href="#visioner">Meet the Visioner</a>
+                <a href="#events">Our Events</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#sponsorship">Partnership</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Get Involved</h3>
+                <a href="#contact">Join the Ministry</a>
+                <a href="#sponsorship">Become a Partner</a>
+                <a href="#events">Attend Our Events</a>
+                <a href="#contact">Prayer Requests</a>
+                <p style="margin-top: 1.5rem;"><strong>Founded:</strong> July 9, 2023</p>
+                <p><strong>Members:</strong> 128+ Worldwide</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Impact Worship Ministry. All rights reserved. | Based in Freetown, Sierra Leone</p>
+            <p style="margin-top: 0.5rem;">Joel 2:28 - "In the last days I will pour out my spirit upon all flesh"</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="galleryModal">
+        <span class="modal-close" onclick="closeGalleryModal()">&times;</span>
+        <div class="modal-content">
+            <h2 style="color: white; text-align: center; margin-bottom: 2rem;">Photo & Video Gallery</h2>
+            
+            <div class="gallery-tabs">
+                <div class="gallery-tab active" onclick="switchTab('all')">All Media</div>
+                <div class="gallery-tab" onclick="switchTab('photos')">Photos Only</div>
+                <div class="gallery-tab" onclick="switchTab('videos')">Videos Only</div>
+            </div>
+
+            <div class="gallery-section active" id="all-gallery">
+                <h3 style="color: var(--accent-color); margin-bottom: 1.5rem;">All Photos & Videos</h3>
+                <div class="full-gallery">
+                    <div class="gallery-item"><img src="" alt="Touch of Heaven Event Highlights"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Worship Moment 1"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Team Fellowship"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Liberation Worship Encounter"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Prayer Session"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Crowd Worship"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Ministry Testimonies"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Altar Call Moment"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Worship Team"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Song: Adonai Live Performance"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Youth Engagement"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Behind the Scenes"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Song: Grateful Performance"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="School Outreach"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Community Impact"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Event Documentary"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Min. Desmond Leading"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Instrumentalists"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Song: Arise Live Recording"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Praise & Worship"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="New Members"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Ministry Journey Montage"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Event Setup"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Congregation"><div class="media-type-badge">PHOTO</div></div>
+                </div>
+            </div>
+
+            <div class="gallery-section" id="photos-gallery">
+                <h3 style="color: var(--accent-color); margin-bottom: 1.5rem;">Photo Gallery</h3>
+                <div class="full-gallery">
+                    <div class="gallery-item"><img src="" alt="Worship Moment 1"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Team Fellowship"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Prayer Session"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Crowd Worship"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Altar Call Moment"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Worship Team"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Youth Engagement"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Behind the Scenes"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="School Outreach"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Community Impact"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Min. Desmond Leading"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Instrumentalists"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Praise & Worship"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="New Members"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Event Setup"><div class="media-type-badge">PHOTO</div></div>
+                    <div class="gallery-item"><img src="" alt="Congregation"><div class="media-type-badge">PHOTO</div></div>
+                </div>
+            </div>
+
+            <div class="gallery-section" id="videos-gallery">
+                <h3 style="color: var(--accent-color); margin-bottom: 1.5rem;">Video Gallery</h3>
+                <div class="full-gallery">
+                    <div class="gallery-item"><img src="" alt="Touch of Heaven Event Highlights"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Liberation Worship Encounter"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Ministry Testimonies"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Song: Adonai Live Performance"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Song: Grateful Performance"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Event Documentary"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Song: Arise Live Recording"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Ministry Journey Montage"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Song: Only You Acoustic Version"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Behind the Music"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Prayer & Worship Session"><div class="media-type-badge">VIDEO</div></div>
+                    <div class="gallery-item"><img src="" alt="Youth Impact Stories"><div class="media-type-badge">VIDEO</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(31, 41, 55, 0.98)';
+            } else {
+                nav.style.background = 'rgba(31, 41, 55, 0.95)';
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.vision-card, .event-card, .stat-card, .about-content').forEach(el => {
+            observer.observe(el);
+        });
+
+        function openGalleryModal() {
+            document.getElementById('galleryModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGalleryModal() {
+            document.getElementById('galleryModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.gallery-tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.gallery-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            
+            if (tab === 'all') {
+                document.getElementById('all-gallery').classList.add('active');
+            } else if (tab === 'photos') {
+                document.getElementById('photos-gallery').classList.add('active');
+            } else if (tab === 'videos') {
+                document.getElementById('videos-gallery').classList.add('active');
+            }
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        document.getElementById('sponsorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your partnership interest! We will contact you shortly to discuss opportunities.');
+            this.reset();
+        });
+
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('galleryModal');
+            if (e.target === modal) {
+                closeGalleryModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeGalleryModal();
+            }
+        });
+    </script>
+</body>
+</html>
